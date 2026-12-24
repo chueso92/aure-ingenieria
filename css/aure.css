@@ -34,6 +34,9 @@
   --f-lectura: "Source Serif 4", Georgia, "Times New Roman", serif;
 
   --alto-cab: 64px;
+  /* 1 % del alto de pantalla, FIJO: aure.js lo mide al cargar y al girar el móvil. Con svh/vh, Safari
+     cambiaba el alto de la página al esconder su barra y la página saltaba al subir y bajar con el dedo. */
+  --vh: 1svh;
   --ancho: 1220px;
   --lado: max(20px, env(safe-area-inset-left, 0px));
   --lado-d: max(20px, env(safe-area-inset-right, 0px));
@@ -156,7 +159,7 @@ svg { flex: none; }
 /* ---------- Inicio: túnel en tres paneles ---------- */
 .inicio {
   position: relative; isolation: isolate; overflow: hidden;
-  min-height: min(calc(100svh - var(--alto-cab)), 940px);
+  min-height: min(calc(var(--vh) * 100 - var(--alto-cab)), 940px);
   background: var(--panel); color: var(--sobre-azul);
   display: flex; flex-direction: column;
   padding-bottom: 34px;
@@ -184,13 +187,13 @@ svg { flex: none; }
   width: 100%; max-width: calc(var(--ancho) + 40px); margin-inline: auto;
   padding-left: var(--lado); padding-right: var(--lado-d);
   flex: 1; display: flex; flex-direction: column; justify-content: space-between;
-  gap: clamp(28px, 5.5vh, 72px);
+  gap: clamp(28px, calc(var(--vh) * 5.5), 72px);
 }
 
 /* Cartel colgado */
-.colgado { position: relative; z-index: 2; margin-top: clamp(48px, 7.5vh, 84px); transform-origin: 50% -80px; perspective: 1200px; }
+.colgado { position: relative; z-index: 2; margin-top: clamp(48px, calc(var(--vh) * 7.5), 84px); transform-origin: 50% -80px; perspective: 1200px; }
 .colgado__tirante {
-  position: absolute; bottom: 100%; width: 4px; height: clamp(48px, 7.5vh, 84px);
+  position: absolute; bottom: 100%; width: 4px; height: clamp(48px, calc(var(--vh) * 7.5), 84px);
   background: linear-gradient(90deg, #4c535c, #b8bec6 45%, #59616b);
 }
 .colgado__tirante--i { left: 12%; }
@@ -283,7 +286,7 @@ svg { flex: none; }
   --foco: #fff;
 }
 .subplaca::before, .subplaca::after {
-  content: ""; position: absolute; bottom: 100%; width: 3px; height: clamp(36px, 7vh, 76px);
+  content: ""; position: absolute; bottom: 100%; width: 3px; height: clamp(36px, calc(var(--vh) * 7), 76px);
   background: linear-gradient(90deg, #4c535c, #b8bec6 45%, #59616b);
 }
 .subplaca::before { left: 18%; }
@@ -784,7 +787,7 @@ svg { flex: none; }
 
 /* ---------- Plano de la vía: a pantalla completa, en negativo (fondo marino, línea beige) ---------- */
 /* Sin plano.js no hay dibujo, así que la sección no aparece hasta que el script la monta (html.plano-listo) */
-.plano { --hoja: #13253d; --linea: #ece4d2; --linea-suave: rgba(236,228,210,.64); position: relative; display: none; height: 320svh; background: var(--hoja); }
+.plano { --hoja: #13253d; --linea: #ece4d2; --linea-suave: rgba(236,228,210,.64); position: relative; display: none; height: calc(var(--vh) * 320); background: var(--hoja); }
 .plano-listo .plano { display: block; }
 .plano__fijo { position: sticky; top: 0; height: 100svh; overflow: hidden; background: var(--hoja); color: var(--linea); }
 .plano__fijo > svg { position: absolute; left: 0; top: 0; width: 100%; height: calc(100% - var(--alto-llamada, 0px)); display: block; }
@@ -824,7 +827,7 @@ svg { flex: none; }
 .plano-activo .direccion { transform: translateY(-100%); }
 
 @media (max-width: 640px) {
-  .plano { height: 260svh; }
+  .plano { height: calc(var(--vh) * 260); }
 }
 @media (prefers-reduced-motion: reduce) { .plano { height: auto; } .plano__fijo { position: relative; } }
 

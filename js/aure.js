@@ -11,6 +11,20 @@
   // Marca de «con JavaScript» por si la línea del head no llegó (p. ej. en la vista previa de un solo archivo)
   document.documentElement.classList.add("js");
 
+  // Alto de pantalla fijo (--vh en aure.css): se mide al cargar y solo se vuelve a medir si cambia el ancho
+  // (girar el móvil). La barra de Safari que aparece y se esconde al subir y bajar no lo cambia, así que
+  // el plano y el inicio no crecen ni encogen a medio gesto y la página no salta.
+  (function () {
+    var raiz = document.documentElement, anchoMedido = -1;
+    function fijarAlto() {
+      if (window.innerWidth === anchoMedido) return;
+      anchoMedido = window.innerWidth;
+      raiz.style.setProperty("--vh", (window.innerHeight / 100).toFixed(2) + "px");
+    }
+    fijarAlto();
+    window.addEventListener("resize", fijarAlto);
+  })();
+
   var quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var finoPuntero = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   var g = null;
