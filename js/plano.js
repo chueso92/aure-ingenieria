@@ -455,7 +455,14 @@
   }
   function pedir() { if (!pedido) { pedido = true; requestAnimationFrame(avance); } }
   window.addEventListener("scroll", pedir, { passive: true });
-  window.addEventListener("resize", function () { medir(); pedir(); });
+  // Solo se vuelve a medir si cambia el ancho o el alto de verdad (girar el móvil); la barra
+  // de la dirección de Safari, que aparece y se va al subir y bajar, no cuenta.
+  var anchoVisto = window.innerWidth, altoVisto = window.innerHeight;
+  window.addEventListener("resize", function () {
+    var w = window.innerWidth, h = window.innerHeight;
+    if (w === anchoVisto && Math.abs(h - altoVisto) < 160) { pedir(); return; }
+    anchoVisto = w; altoVisto = h; medir(); pedir();
+  });
   medir();
   avance();
 })();

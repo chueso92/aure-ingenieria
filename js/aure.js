@@ -296,8 +296,13 @@
   g = window.gsap;
   if (quieto || !g || !window.ScrollTrigger) return;
   g.registerPlugin(window.ScrollTrigger);
+  // En el móvil, Safari enseña y esconde la barra de la dirección al cambiar de sentido:
+  // eso cambia el alto de la pantalla y no debe recalcular toda la página a medio gesto.
+  window.ScrollTrigger.config({ ignoreMobileResize: true });
 
-  if (window.Lenis) {
+  // Scroll suave solo con ratón o trackpad: con el dedo manda el scroll nativo del teléfono
+  // (con Lenis, subir y bajar rápido en el iPhone se atrancaba).
+  if (window.Lenis && finoPuntero) {
     lenis = new window.Lenis({ duration: 1.1, easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); } });
     lenis.on("scroll", window.ScrollTrigger.update);
     g.ticker.add(function (t) { lenis.raf(t * 1000); });
