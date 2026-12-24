@@ -440,10 +440,16 @@
   raiz.classList.add("plano-listo");
   if (window.ScrollTrigger) window.ScrollTrigger.refresh();
   if (quieto) { gl.style.display = "none"; pintar(0.63); return; }
-  var pedido = false;
+  var pedido = false, yaFuera = false;
   function avance() {
     pedido = false;
     var r = seccion.getBoundingClientRect();
+    // Fuera de pantalla no se vuelve a pintar: con el dedo arrastrando, el scroll avisa en cada
+    // fotograma y repintar todas las piezas del plano daba tirones en el iPhone. Se pinta una
+    // última vez al salir, para que quede en su estado final o inicial.
+    var fuera = r.bottom < -window.innerHeight || r.top > window.innerHeight * 2;
+    if (fuera && yaFuera) return;
+    yaFuera = fuera;
     var recorrido = r.height - window.innerHeight;
     var p = recorrido > 0 ? Math.min(1, Math.max(0, -r.top / recorrido)) : 1;
     pintar(ritmo(p));
